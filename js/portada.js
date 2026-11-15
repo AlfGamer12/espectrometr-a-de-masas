@@ -2,9 +2,11 @@
 import { EQUIPOS, MARCAS, TIPOS, CLASES, MODOS, AREAS } from './equipos/catalogo.js';
 import { esquema } from './esquemas.js';
 import { injectIcons, icon } from './icons.js';
+import { creditosHTML } from './creditos.js';
 
 injectIcons();
 const $ = (id) => document.getElementById(id);
+$('creditos').innerHTML = creditosHTML();
 const F = { group: 'area', area: 'Todas', marca: 'Todas', tipo: 'Todas' };
 const AREA_POR_NOMBRE = Object.fromEntries(Object.entries(AREAS).map(([k, a]) => [a.corto, k]));
 const campos = (e) => AREAS[e.area || 'masas'].campos;

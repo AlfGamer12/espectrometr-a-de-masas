@@ -13,6 +13,7 @@ import { parts, finalizeParts, applyExplode,worldCenter, boxFor, setHighlight, s
   partFromObject, isPickable, ownMeshes } from './parts.js';
 import { EQUIPOS, MARCAS, TIPOS, equipo as metaDe } from './equipos/catalogo.js';
 import { injectIcons, icon } from './icons.js';
+import { creditosHTML } from './creditos.js';
 import { montarAnimacion, abrirGrande, cerrarGrande } from './anim2d/motor.js';
 
 injectIcons();
@@ -39,7 +40,7 @@ $('typeLine').textContent = `${TIPOS[META.tipo].nombre} · Visor técnico 3D`;
 // sigla del logotipo según la técnica (MS para los espectrómetros de masas)
 { const sigla = { 'UV-Vis': 'UV', FTIR: 'IR', RMN: 'RMN', GC: 'GC', HPLC: 'LC' }[META.tipo]; if (sigla) document.querySelector('#topbar .mark').textContent = sigla; }
 document.querySelectorAll('#modeTabs button').forEach((b) => (b.textContent = MODE_NAME[b.dataset.mode]));
-$('aboutBody').innerHTML = CFG.about;
+$('aboutBody').innerHTML = CFG.about + `<h4>Autores</h4>${creditosHTML()}`;
 
 const CAT_COLOR_LIST = ['#8b6fc9', '#d9773e', '#c9a227', '#2f9fc7', '#3a9a6a', '#c75b8a', '#8a94a0', '#6b7fc9', '#4aa3a0', '#b0705a'];
 const CAT_COLOR = Object.fromEntries(CATEGORIAS.map((c, i) => [c, CAT_COLOR_LIST[i % CAT_COLOR_LIST.length]]));

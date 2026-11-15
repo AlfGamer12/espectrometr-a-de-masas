@@ -646,3 +646,11 @@ body.visor { touch-action: pan-x pan-y; }            /* sin zoom de página; el 
 @media (hover: none) and (pointer: coarse) {
   input[type=search], #simpanel .sim-controls select { font-size: 16px; }
 }
+
+/* Autores (pie de la portada e «Información del modelo») */
+.autores { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 12.5px; line-height: 1.5; }
+.autores-t { font-weight: 600; color: var(--text); }
+.autores a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+.autores a:hover { text-decoration: underline; }
+.autores-u { color: var(--muted); }
+.foot .autores { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
