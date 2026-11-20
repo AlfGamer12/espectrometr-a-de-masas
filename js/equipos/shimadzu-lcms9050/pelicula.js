@@ -58,7 +58,7 @@ export const PELICULA = [
     cap: 'Servicios', titulo: 'Vacío y control térmico', dur: 15, modo: 'equipo', e1: 1, sim: false, xray: false,
     foco: ['camara_vacio', 'bombas_turbo', 'bomba_rotatoria', 'control_termico'], dir: [0.55, 1.4, 0.7], pad: 1.2, trans: 3.2, orbita: -3,
     resaltar: ['camara_vacio', 'bombas_turbo', 'bomba_rotatoria', 'control_termico'],
-    texto: 'Dos bombas turbomoleculares y una rotatoria mantienen el vacío. El control térmico sigue encendido aunque se ventee el equipo: el tubo tarda hasta tres días en recuperar el equilibrio.',
+    texto: 'Las bombas turbomoleculares, respaldadas por una rotatoria, mantienen el vacío. El control térmico sigue encendido aunque se ventee el equipo, porque el tubo tarda mucho en recuperar su equilibrio térmico.',
   },
   {
     dur: 9, modo: 'equipo', e1: 0, foco: EXT, dir: [0.75, 0.4, 1], pad: 1.05, trans: 3.0, orbita: -2, resaltar: [],
