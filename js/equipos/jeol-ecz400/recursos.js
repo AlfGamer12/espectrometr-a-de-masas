@@ -1,0 +1,50 @@
+// Recursos de consulta del JEOL JNM-ECZ400S/L1 y de la RMN. Páginas HTML abiertas y comprobadas (nov. 2026).
+export const RECURSOS = [
+  {
+    grupo: 'Documentación oficial del fabricante',
+    items: [
+      { titulo: 'ECZ Luminous (JNM-ECZL) · página de producto', url: 'https://www.jeol.com/products/scientific/nmr/JNM-ECZL.php',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL Ltd.', desc: 'Smart Transceiver System, control de 5 ns, DQD de 16 bits, lock digital, preamplificador SiGe, MFDS, shims de matriz digital y series G, R y S.' },
+      { titulo: 'Serie JNM-ECZL · especificaciones', url: 'https://www.jeolusa.com/PRODUCTS/Nuclear-Magnetic-Resonance/JNM-ECZS',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: 'Tabla comparativa de las series G, R y S: canales, potencias de los amplificadores, gradiente y dimensiones de la consola.' },
+      { titulo: 'Imanes superconductores (400 MHz JJ Series YH)', url: 'https://www.jeolusa.com/PRODUCTS/Nuclear-Magnetic-Resonance/Magnets',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: '365 días de helio, 795 mm de diámetro, techo de 2840 mm y construcción del criostato.' },
+      { titulo: 'ROYALPROBE HFX', url: 'https://jeolusa.com/PRODUCTS/Nuclear-Magnetic-Resonance/Probes/ROYALPROBE-HFX',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: 'Conmutación entre sintonía simple y doble de la bobina HF, bobina LF de ³¹P a ¹⁵N y curvas de sintonía de ambos modos.' },
+      { titulo: 'Nota de prensa de la ROYALPROBE HFX (2017)', url: 'https://www.jeolusa.com/NEWS-EVENTS/Press-Releases/new-jeol-nmr-probe-for-fluorinated-compounds',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: 'Experimentos ¹H{¹⁹F}, ¹⁹F{¹H}, ¹³C{¹H,¹⁹F} y X{¹H,¹⁹F} con un espectrómetro de dos canales.' },
+      { titulo: 'Cambiadores automáticos de muestras', url: 'https://www.jeolusa.com/PRODUCTS/Nuclear-Magnetic-Resonance/Sample-Changers',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: 'Cambiador de acceso fácil de 30, 64 o 100 muestras, ASC24 sobre el imán y ASC30 con precalentamiento.' },
+      { titulo: 'Delta · software de RMN', url: 'https://www.jeolusa.com/PRODUCTS/Nuclear-Magnetic-Resonance/Delta-NMR-Software',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: 'Procesado: transformada de Fourier, fase, predicción lineal, línea base, deconvolución y datos de hasta 8 dimensiones.' },
+      { titulo: 'Nota de prensa de la serie JNM-ECZS (2014)', url: 'https://www.jeolusa.com/NEWS-EVENTS/Press-Releases/new-nmr-spectrometer-series-announced-by-jeol-ltd',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: 'Presentación de la generación ECZ: consola un 43 % más pequeña y automatización con cambiador y sintonía automática.' },
+      { titulo: 'Los espectrómetros de RMN de JEOL, a fondo', url: 'https://www.jeolusa.com/NEWS-EVENTS/Blog/a-deep-dive-into-jeol-nmr-spectrometers',
+        tipo: 'Página', idioma: 'EN', fuente: 'JEOL USA', desc: 'Series S, R y G, sondas ROYALPROBE HFX y criogénicas, y funciones de Delta.' },
+    ],
+  },
+  {
+    grupo: 'Laboratorios con un JEOL de 400 MHz de la serie S',
+    items: [
+      { titulo: 'JNMR-ECZ 400S · West Virginia University', url: 'https://nmr.wvu.edu/instruments/jnmr-ecz-400s',
+        tipo: 'Página', idioma: 'EN', fuente: 'WVU', desc: 'Imán 400YH: 9,39 T, bore de 54 mm, deriva ≤ 4 Hz/h, 5 G a 0,5 m, helio ≥ 365 días, nitrógeno ≥ 14 días; sondas ROYAL de −100 a +150 °C.' },
+      { titulo: 'JEOL400 · University College Dublin', url: 'https://www.ucd.ie/nmr/instrumentation/jeol400',
+        tipo: 'Página', idioma: 'EN', fuente: 'UCD', desc: 'ECZ S con ROYALPROBE HFX autoconmutable, gradiente z apantallado y cambiador de 100 posiciones.' },
+      { titulo: 'JEOL-400 · UC Berkeley (Pines Magnetic Resonance Center)', url: 'https://pmrc.berkeley.edu/instruments/jeol-400',
+        tipo: 'Página', idioma: 'EN', fuente: 'UC Berkeley', desc: 'Consola ECZL400S, sonda HFX de 5 mm y cambiador de 64 muestras.' },
+      { titulo: 'Espectrómetro de 400 MHz · KIIT', url: 'https://crf.kiit.ac.in/nmr-spectrometer/',
+        tipo: 'Página', idioma: 'EN', fuente: 'KIIT', desc: 'Modelo JNM-ECZ400S/L1 con sonda Royal HFX: núcleos, frecuencias y temperatura variable.' },
+    ],
+  },
+  {
+    grupo: 'Fundamentos y material didáctico',
+    items: [
+      { titulo: 'The Basics of NMR (J. P. Hornak)', url: 'https://www.cis.rit.edu/htbooks/nmr/',
+        tipo: 'Página', idioma: 'EN', fuente: 'RIT', desc: 'Texto introductorio clásico: espín, pulsos, FID, transformada de Fourier e instrumentación.' },
+      { titulo: 'NMR Info/Data (colección de H. Reich)', url: 'https://organicchemistrydata.org/hansreich/resources/nmr/',
+        tipo: 'Página', idioma: 'EN', fuente: 'ACS Div. Org. Chem.', desc: 'Desplazamientos y acoplamientos de ¹H, ¹³C y ¹⁹F, acoplamientos C–F y H–F y experimentos 2D.' },
+      { titulo: 'Quench · MagLab Dictionary', url: 'https://nationalmaglab.org/about-the-maglab/around-the-lab/maglab-dictionary/quench/',
+        tipo: 'Página', idioma: 'EN', fuente: 'National MagLab', desc: 'Qué ocurre cuando un imán superconductor pierde la superconductividad.' },
+    ],
+  },
+];

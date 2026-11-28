@@ -6,6 +6,8 @@ export const MARCAS = {
   Shimadzu: { pais: 'Japón', desc: 'Amplia gama de espectrofotómetros UV-Vis y FTIR, LC-MS y GC-MS. Destaca por la velocidad de sus triple cuadrupolos y por su material didáctico sobre fundamentos.' },
   'Modelo didáctico': { pais: 'Referencias: Thermo Scientific DFS · JEOL', desc: 'Instrumento genérico de sector magnético. Ninguno de los tres fabricantes del catálogo comercializa hoy sectores magnéticos; los fabrican principalmente Thermo Fisher Scientific y JEOL.' },
   Magritek: { pais: 'Nueva Zelanda / Alemania', desc: 'Fabricante de espectrómetros de RMN de sobremesa con imanes permanentes (Spinsolve), pensados para el laboratorio de síntesis, la docencia y el seguimiento de reacciones.' },
+  JEOL: { pais: 'Japón', desc: 'Fabricante japonés de RMN de alto campo (series ECZ), microscopios electrónicos y espectrómetros de masas, entre ellos sectores magnéticos de doble enfoque.' },
+  Nanalysis: { pais: 'Canadá', desc: 'Fabricante canadiense de espectrómetros de RMN de sobremesa con imán permanente (NMReady), compactos y con la electrónica y la pantalla integradas.' },
   Bruker: { pais: 'Alemania / Estados Unidos', desc: 'Líder en resonancia magnética nuclear y especialista en MALDI-TOF, movilidad iónica (timsTOF) y FT-ICR. Su MALDI Biotyper es el estándar en identificación microbiana.' },
 };
 
@@ -18,8 +20,13 @@ export const AREAS = {
   },
   espectroscopia: {
     nombre: 'Espectroscopía', corto: 'Espectroscopía',
-    desc: 'Se mide cómo la muestra absorbe radiación electromagnética: luz ultravioleta y visible, infrarrojo o radiofrecuencia dentro de un campo magnético. Cada región del espectro informa de algo distinto: electrones, enlaces o núcleos.',
+    desc: 'Se mide cómo la muestra absorbe luz ultravioleta, visible o infrarroja. Cada región del espectro informa de algo distinto: el UV-Vis, de las transiciones electrónicas; el infrarrojo, de las vibraciones de los enlaces.',
     campos: { entrada: 'Muestra', fuente: 'Fuente de radiación', analizador: 'Sistema de medida', detector: 'Detector', vacio: 'Requisitos', rango: 'Rango espectral', resolucion: 'Resolución' },
+  },
+  rmn: {
+    nombre: 'Resonancia magnética nuclear', corto: 'RMN',
+    desc: 'Los núcleos con espín (¹H, ¹³C…) se orientan en un campo magnético y absorben radiofrecuencia a una frecuencia que depende de su entorno químico. Desplazamientos, acoplamientos e integrales dan la estructura de la molécula.',
+    campos: { entrada: 'Muestra', fuente: 'Excitación', analizador: 'Imán y sonda', detector: 'Detección', vacio: 'Servicios', rango: 'Núcleos y frecuencias', resolucion: 'Resolución y sensibilidad' },
   },
   cromatografia: {
     nombre: 'Cromatografía', corto: 'Cromatografía',
@@ -80,7 +87,7 @@ export const TIPOS = {
     desc: 'Absorción de radiación infrarroja por las vibraciones de los enlaces. El espectro es una huella de los grupos funcionales: identificación de compuestos, polímeros y materiales.',
   },
   RMN: {
-    nombre: 'RMN · resonancia magnética nuclear', fuente: 'Pulsos de radiofrecuencia', analizador: 'Imán superconductor + sonda',
+    nombre: 'RMN · resonancia magnética nuclear', fuente: 'Pulsos de radiofrecuencia', analizador: 'Imán (superconductor o permanente) + sonda',
     desc: 'Los núcleos ¹H, ¹³C y otros absorben radiofrecuencia según su entorno químico. Desplazamientos químicos, acoplamientos e integrales permiten deducir la estructura de una molécula.',
   },
   GC: {
@@ -184,7 +191,7 @@ export const EQUIPOS = [
     esquema: ['IR', 'Interf', 'ATR', 'Det'],
   },
   {
-    id: 'bruker-avance400', area: 'espectroscopia', marca: 'Bruker', modelo: 'AVANCE NEO 400', tipo: 'RMN', clase: 'RMN',
+    id: 'bruker-avance400', area: 'rmn', marca: 'Bruker', modelo: 'AVANCE NEO 400', tipo: 'RMN', clase: 'RMN',
     resumen: 'Espectrómetro de RMN de 400 MHz para ¹H con imán superconductor Ascend de 9,4 T (bore estándar de 54 mm, apantallamiento activo) en criostato de helio y nitrógeno líquidos, consola AVANCE NEO con un transceptor por canal y sonda de 5 mm a temperatura ambiente.',
     entrada: 'Tubo de 5 mm con disolvente deuterado; cambiador SampleCase de 24 posiciones (opcional)', fuente: 'Transceptores por canal y amplificadores lineales de RF (pulsos de radiofrecuencia)', analizador: 'Imán superconductor Ascend 400 (9,4 T, NbTi a 4,2 K, bore 54 mm) + sonda de 5 mm',
     detector: 'Bobina de la sonda, preamplificador HPPR/2 y receptor digital (detección en cuadratura)', vacio: 'Helio y nitrógeno líquidos; aire comprimido seco; zona libre de objetos ferromagnéticos (línea de 5 G)', rango: '¹H 400,1 MHz · ¹³C 100,6 MHz · ²H (lock) 61,4 MHz',
@@ -192,7 +199,7 @@ export const EQUIPOS = [
     esquema: ['Consola', 'Sonda', 'ImánSC', 'FID'],
   },
   {
-    id: 'magritek-spinsolve80', area: 'espectroscopia', marca: 'Magritek', modelo: 'Spinsolve 80 Carbon', tipo: 'RMN', clase: 'RMN',
+    id: 'magritek-spinsolve80', area: 'rmn', marca: 'Magritek', modelo: 'Spinsolve 80 Carbon', tipo: 'RMN', clase: 'RMN',
     resumen: 'Espectrómetro de RMN de sobremesa de 80 MHz con imán permanente Halbach de 1,88 T, sin criógenos y con lock externo (no requiere disolvente deuterado); mide ¹H/¹⁹F y ¹³C, con desacoplamiento de ¹H y DEPT, en tubos estándar de 5 mm.',
     entrada: 'Tubo de 5 mm; disolventes deuterados o no (lock externo); cambiador de muestras o celda de flujo opcionales', fuente: 'Electrónica de RF integrada: pulsos a 80 MHz (¹H), 75,3 MHz (¹⁹F) y 20,1 MHz (¹³C)', analizador: 'Imán permanente Halbach termostatizado de 1,88 T + sonda de dos canales con gradientes',
     detector: 'Bobina de la sonda, preamplificador y receptor digital (detección en cuadratura)', vacio: 'Sin criógenos ni aire comprimido; menos de 40 W; ambiente de 14 a 28 °C', rango: '¹H 80 MHz · ¹⁹F 75,3 MHz · ¹³C 20,1 MHz',
@@ -200,11 +207,27 @@ export const EQUIPOS = [
     esquema: ['Consola', 'Sonda', 'ImánP', 'FID'],
   },
   {
-    id: 'bruker-avance600', area: 'espectroscopia', marca: 'Bruker', modelo: 'AVANCE NEO 600 · CryoProbe Prodigy', tipo: 'RMN', clase: 'RMN',
+    id: 'bruker-avance600', area: 'rmn', marca: 'Bruker', modelo: 'AVANCE NEO 600 · CryoProbe Prodigy', tipo: 'RMN', clase: 'RMN',
     resumen: 'Espectrómetro de RMN de 600 MHz con imán superconductor Ascend de 14,1 T y criosonda CryoProbe Prodigy BBO enfriada con nitrógeno líquido: las bobinas y los preamplificadores fríos dan de 2 a 3 veces más señal/ruido en ¹³C, según Bruker.',
     entrada: 'Tubo de 5 mm con disolvente deuterado; cambiador SampleCase de 24 posiciones', fuente: 'Consola AVANCE NEO: pulsos de radiofrecuencia', analizador: 'Imán superconductor Ascend 600 (14,1 T, bore 54 mm) + CryoProbe Prodigy BBO de 5 mm',
     detector: 'Bobinas de RF y preamplificadores enfriados con nitrógeno líquido; receptor digital', vacio: 'Helio y nitrógeno líquidos para el imán; nitrógeno líquido para la criosonda (recipiente propio); aire comprimido seco', rango: '¹H 600,1 MHz · ¹³C 150,9 MHz · ²H (lock) 92,1 MHz',
     resolucion: 'Señal/ruido de ¹³C × 2–3 frente a una sonda a temperatura ambiente', aplicaciones: 'Elucidación estructural, ¹³C con poca muestra, productos naturales, RMN 2D',
+    esquema: ['Consola', 'Sonda', 'ImánSC', 'FID'],
+  },
+  {
+    id: 'nanalysis-100pro', area: 'rmn', marca: 'Nanalysis', modelo: '100PRO', tipo: 'RMN', clase: 'RMN',
+    resumen: 'Espectrómetro de RMN de sobremesa multicanal de 100 MHz con imán permanente de 2,35 T, sin criógenos, lock interno de ²H (o de ¹H) y ordenador con pantalla táctil de 15,6″ integrado; mide ¹H, ¹⁹F y ¹³C con DEPT, APT y experimentos 2D (COSY, HSQC, HMBC) en tubos de 5 mm.',
+    entrada: 'Tubo de 5 mm (0,5–0,7 mL); cambiador AUTOsample-100 de 50 tubos o celda de flujo opcionales', fuente: 'Electrónica de RF integrada: pulsos a 100 MHz (¹H), 94,1 MHz (¹⁹F) y 25,1 MHz (¹³C)', analizador: 'Imán permanente termostatizado de 2,35 T + sonda multicanal (gradientes opcionales)',
+    detector: 'Bobina de la sonda, preamplificador y receptor digital (detección en cuadratura)', vacio: 'Sin criógenos; 100–240 V~; ambiente de 18 a 26 °C; campo disperso < 2 G', rango: '¹H 100 MHz · ¹⁹F 94,1 MHz · ¹³C 25,1 MHz (opciones con ³¹P o ⁷Li)',
+    resolucion: 'Ancho de línea < 0,5 Hz al 50 % · S/R > 220:1 (etilbenceno al 1 %, un barrido, dos canales)', aplicaciones: 'Docencia, síntesis orgánica, control de calidad, qNMR y seguimiento de reacciones',
+    esquema: ['Consola', 'Sonda', 'ImánP', 'FID'],
+  },
+  {
+    id: 'jeol-ecz400', area: 'rmn', marca: 'JEOL', modelo: 'JNM-ECZ400S/L1', tipo: 'RMN', clase: 'RMN',
+    resumen: 'Espectrómetro de RMN de 400 MHz con consola compacta ECZ Luminous de la serie S, imán superconductor 400YH de 9,39 T (bore de 54 mm, un llenado de helio al año) y sonda ROYALPROBE HFX, cuya bobina de alta frecuencia conmuta sola entre sintonía simple y doble (¹H + ¹⁹F).',
+    entrada: 'Tubo de 5 mm con disolvente deuterado; cambiador de muestras de acceso fácil de 64 posiciones (también 30 o 100)', fuente: 'Smart Transceiver System (8 fuentes de frecuencia, 5 ns) y amplificadores de 50 W (HF) y 150 W (LF): pulsos de radiofrecuencia', analizador: 'Imán 400YH (9,39 T, bore 54 mm, apantallado) + sonda ROYALPROBE HFX de 5 mm con gradiente z',
+    detector: 'Bobinas HF y LF de la sonda, preamplificador SiGe y receptor digital (DQD, 16 bits a 100 Msps)', vacio: 'Helio líquido (≥ 365 días) y nitrógeno líquido (≥ 14 días); aire comprimido seco; línea de 5 G a 0,5 m del eje', rango: '¹H 399,8 MHz · ¹⁹F 376,2 MHz · ¹³C 100,5 MHz · X de ³¹P a ¹⁵N · ²H (lock) 61,4 MHz',
+    resolucion: 'Deriva del campo ≤ 4 Hz/h; 25 shims de matriz digital con shimado por gradientes (²H, ¹H o ¹⁹F)', aplicaciones: 'Rutina de química orgánica, compuestos y fármacos fluorados (¹H{¹⁹F}, ¹⁹F{¹H}, ¹³C{¹H,¹⁹F}), RMN 2D (HSQC, HMBC)',
     esquema: ['Consola', 'Sonda', 'ImánSC', 'FID'],
   },
   // ——— Cromatografía ———

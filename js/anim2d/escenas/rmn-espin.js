@@ -1,4 +1,4 @@
-﻿// RMN: núcleos de ¹H en un campo magnético. Sin campo, los momentos magnéticos apuntan al azar; con B₀ se orientan a favor (α) o en
+// RMN: núcleos de ¹H en un campo magnético. Sin campo, los momentos magnéticos apuntan al azar; con B₀ se orientan a favor (α) o en
 // contra (β) del campo y precesan alrededor de él a la frecuencia de Larmor ν₀ = γB₀/2π. La diferencia de energía hν₀ produce un
 // exceso minúsculo de núcleos α (distribución de Boltzmann) que da una magnetización neta M₀ paralela a B₀.
 // El exceso de α se exagera en el dibujo (9 frente a 7); el valor real se calcula y se muestra.
@@ -8,6 +8,7 @@ import { num } from './util-analizadores.js';
 
 export default function crear(p = {}) {
   const B = p.B || 9.4, T = p.T || 298;
+  const tB = String(+B.toFixed(2)).replace('.', ',');           // 9,4 · 2,35 · 14,1 · 9,39
   const nu = 42.577 * B;                                     // MHz para ¹H
   const x = (6.62607e-34 * nu * 1e6) / (1.380649e-23 * T);   // hν/kT
   const exceso = Math.round(x * 1e6);                        // α por cada millón de β (Nα/Nβ = e^(hν/kT))
@@ -24,7 +25,7 @@ export default function crear(p = {}) {
     dur,
     fases: [
       { t: 0, texto: 'Cada núcleo de ¹H tiene espín ½ y un pequeño momento magnético. Sin campo externo, los momentos apuntan en todas las direcciones y se anulan entre sí.' },
-      { t: TB, texto: `Al aplicar el campo B₀, cada momento solo puede tener dos orientaciones respecto a él: a favor (estado α) o en contra (β). No queda quieto: precesa alrededor de B₀ como una peonza, a la frecuencia de Larmor ν₀ = γB₀/2π, ${num(nu, 0)} MHz a ${num(B, 1)} T.` },
+      { t: TB, texto: `Al aplicar el campo B₀, cada momento solo puede tener dos orientaciones respecto a él: a favor (estado α) o en contra (β). No queda quieto: precesa alrededor de B₀ como una peonza, a la frecuencia de Larmor ν₀ = γB₀/2π, ${num(nu, 0)} MHz a ${tB} T.` },
       { t: TE, texto: `Los dos estados difieren en energía ΔE = hν₀. A ${T} K esa diferencia es diminuta frente a la energía térmica: por cada millón de núcleos en β hay solo un millón ${num(exceso)} en α.` },
       { t: TM, texto: 'Las fases de precesión están al azar, así que las componentes horizontales se cancelan. Solo sobrevive el pequeño exceso en la dirección del campo: la magnetización neta M₀, paralela a B₀, que es lo que mide la RMN.' },
       { t: TF, texto: 'La frecuencia es proporcional al campo y depende del núcleo (de γ). Un campo más intenso separa más los niveles, aumenta el exceso de población y da más señal.' },
@@ -80,7 +81,7 @@ export default function crear(p = {}) {
         g.flecha(cx, cy, tx, ty, { color: C.ion, lw: 3, punta: 10, alpha: k });
         g.circulo(cx, cy, 7, { fill: C.ion });
         g.texto(`ν₀ = γB₀ / 2π = ${num(nu, 0)} MHz`, X0 + 14, 300, { size: 12, weight: 700, color: C.texto });
-        g.texto(`γ/2π (¹H) = 42,577 MHz/T · B₀ = ${num(B, 1)} T`, X0 + 14, 318, { size: 10.5, color: C.texto2 });
+        g.texto(`γ/2π (¹H) = 42,577 MHz/T · B₀ = ${tB} T`, X0 + 14, 318, { size: 10.5, color: C.texto2 });
       } else if (t < TF) {
         // niveles de energía y poblaciones
         const yA = 250, yBt = 110, xa = X0 + 40, xb = X0 + W - 90;
