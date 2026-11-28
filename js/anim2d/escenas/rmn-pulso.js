@@ -21,9 +21,9 @@ export default function crear(p = {}) {
     dur,
     fases: [
       { t: 0, texto: 'En equilibrio, la magnetización M₀ apunta a lo largo de B₀ (eje z). Si se observa desde un sistema de ejes que gira a la frecuencia de Larmor, la precesión desaparece y M queda inmóvil.' },
-      { t: TP0, texto: `Un pulso de radiofrecuencia a ${mhz} MHz crea en la bobina un campo B₁ horizontal que, en el sistema rotatorio, es fijo a lo largo de x′. M gira alrededor de B₁ un ángulo θ = γB₁τ: con γB₁/2π = ${num(nu1, 0)} kHz, un pulso de ${num(p90)} µs la tumba 90°, hasta −y′.` },
-      { t: TP1 + 0.2, texto: 'Al terminar el pulso, M está en el plano horizontal y vuelve a precesar alrededor de B₀ a casi 400 millones de vueltas por segundo. Ese imán giratorio induce una pequeña tensión alterna en la misma bobina.' },
-      { t: TD, texto: 'Cada zona de la muestra siente un campo ligeramente distinto: sus magnetizaciones se desfasan, la componente horizontal se reduce (T₂*) y, más despacio, Mz vuelve al equilibrio (T₁).' },
+      { t: TP0, texto: `Un pulso de radiofrecuencia a ${mhz} MHz crea en la bobina un campo B₁ perpendicular a B₀ que, en el sistema rotatorio, es fijo a lo largo de x′. M gira alrededor de B₁ un ángulo θ = γB₁τ: con γB₁/2π = ${num(nu1, 0)} kHz, un pulso de ${num(p90)} µs la tumba 90°, hasta −y′.` },
+      { t: TP1 + 0.2, texto: `Al terminar el pulso, M está en el plano perpendicular a B₀ y vuelve a precesar alrededor de él a unos ${num(mhz, 0)} millones de vueltas por segundo. Ese imán giratorio induce una pequeña tensión alterna en la misma bobina.` },
+      { t: TD, texto: 'Cada zona de la muestra siente un campo ligeramente distinto: sus magnetizaciones se desfasan, la componente transversal se reduce (T₂*) y, más despacio, Mz vuelve al equilibrio (T₁).' },
       { t: TF, texto: 'La señal registrada es una oscilación amortiguada: el FID (free induction decay). Su amplitud es proporcional a sen θ: máxima con 90°, la mitad con 30° y nula con 180°, que solo invierte M.' },
     ],
     dibujar(g, t) {

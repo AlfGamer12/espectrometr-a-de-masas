@@ -36,6 +36,7 @@ const GLYPH = {
   Consola: (x, w) => `<rect x="${x + 3}" y="${AXY - 22}" width="${w - 6}" height="44" rx="2" />${[0, 1, 2, 3].map((i) => `<path d="M${x + 8} ${AXY - 14 + i * 9}h${w - 16}" class="thin" />`).join('')}`,
   Sonda: (x, w) => `<rect x="${x + w / 2 - 5}" y="${AXY - 20}" width="10" height="40" rx="2" /><path d="M${x + w / 2 - 4} ${AXY - 8}c8 0 8 4 0 4s8 4 0 4s8 4 0 4" class="thin" />`,
   'ImánSC': (x, w) => `<rect x="${x + 3}" y="${AXY - 24}" width="${w - 6}" height="48" rx="10" /><rect x="${x + w / 2 - 4}" y="${AXY - 24}" width="8" height="48" class="thin" />${[0, 1, 2, 3, 4].map((i) => `<path d="M${x + 9} ${AXY - 14 + i * 7}h${w / 2 - 13}M${x + w / 2 + 4} ${AXY - 14 + i * 7}h${w / 2 - 13}" class="thin" opacity=".6" />`).join('')}`,
+  'ImánP': (x, w) => `<rect x="${x + 3}" y="${AXY - 20}" width="${w - 6}" height="40" rx="5" />${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i / 8) * Math.PI * 2, cx = x + w / 2, r = 12; return `<path d="M${(cx + Math.cos(a) * r).toFixed(1)} ${(AXY + Math.sin(a) * r).toFixed(1)}l${(Math.cos(2 * a) * 4).toFixed(1)} ${(Math.sin(2 * a) * 4).toFixed(1)}" class="thin" />`; }).join('')}<circle cx="${x + w / 2}" cy="${AXY}" r="4" />`,
   FID: (x, w) => `<path d="M${x + 4} ${AXY + 14}h${w - 8}M${x + w / 2} ${AXY + 14}V${AXY + 4}" /><path d="M${x + w / 2} ${AXY + 4}c-6-6-2-14 0-18c2 4 6 12 0 18z" class="fill" /><path d="M${x + 4} ${AXY - 18}h${w - 8}" />`,
   Iny: (x, w) => `<path d="M${x + w / 2} ${AXY - 24}v10" /><rect x="${x + w / 2 - 4}" y="${AXY - 14}" width="8" height="14" rx="1" /><path d="M${x + w / 2} ${AXY}v8" class="thin" />`,
   Bomba: (x, w) => `<rect x="${x + 3}" y="${AXY - 14}" width="${w - 6}" height="28" rx="3" /><path d="M${x + 9} ${AXY - 4}h${w - 18}M${x + 9} ${AXY + 4}h${w - 18}" class="thin" /><circle cx="${x + w / 2}" cy="${AXY - 20}" r="4" />`,
@@ -46,9 +47,9 @@ function rods(x, w) {
     `<rect x="${x + 2}" y="${AXY - 4}" width="${w - 4}" height="3" rx="1.5" opacity=".5" /><rect x="${x + 2}" y="${AXY + 2}" width="${w - 4}" height="3" rx="1.5" opacity=".5" />`;
 }
 const WIDTH = { 'Imán': 56, ESA: 44, TIMS: 54, oTOF: 66, ICR: 74, GC: 40, LC: 34, 'Láser': 36, EI: 36, ESI: 46, MALDI: 34, Q: 70, Q1: 46, q2: 40, Q3: 46, TOF: 120, Det: 26, Neb: 48, ICP: 52, Conos: 30, ORS: 46,
-  'Lámp': 40, Mono: 48, Haces: 44, Cubeta: 30, IR: 46, Interf: 58, ATR: 54, Consola: 40, Sonda: 30, 'ImánSC': 64, FID: 34, Iny: 30, Bomba: 40, DAD: 46 };
+  'Lámp': 40, Mono: 48, Haces: 44, Cubeta: 30, IR: 46, Interf: 58, ATR: 54, Consola: 40, Sonda: 30, 'ImánSC': 64, 'ImánP': 56, FID: 34, Iny: 30, Bomba: 40, DAD: 46 };
 const LABEL = { 'Imán': 'Imán (B)', ESA: 'ESA (E)', TIMS: 'TIMS', oTOF: 'oa-TOF', ICR: 'Celda ICR', GC: 'GC', LC: 'LC', 'Láser': 'Láser', EI: 'Fuente EI', ESI: 'ESI', MALDI: 'MALDI', Q: 'Cuadrupolo', Q1: 'Q1', q2: 'q2 (CID)', Q3: 'Q3', TOF: 'Tubo de vuelo', Det: 'Detector', Neb: 'Nebulizador', ICP: 'Plasma', Conos: 'Conos', ORS: 'ORS⁴',
-  'Lámp': 'Lámparas', Mono: 'Monocromador', Haces: 'Doble haz', Cubeta: 'Cubeta', IR: 'Fuente IR', Interf: 'Interferómetro', ATR: 'ATR', Consola: 'Consola RF', Sonda: 'Sonda', 'ImánSC': 'Imán 9,4 T', FID: 'FID', Iny: 'Inyector', Bomba: 'Bomba', DAD: 'DAD' };
+  'Lámp': 'Lámparas', Mono: 'Monocromador', Haces: 'Doble haz', Cubeta: 'Cubeta', IR: 'Fuente IR', Interf: 'Interferómetro', ATR: 'ATR', Consola: 'Consola RF', Sonda: 'Sonda', 'ImánSC': 'Imán superconductor', 'ImánP': 'Imán permanente', FID: 'FID', Iny: 'Inyector', Bomba: 'Bomba', DAD: 'DAD' };
 
 export function esquema(etapas) {
   const total = etapas.reduce((s, k) => s + WIDTH[k], 0);

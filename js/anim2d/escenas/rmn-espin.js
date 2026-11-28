@@ -102,9 +102,14 @@ export default function crear(p = {}) {
         // tabla de frecuencias
         const k = suave(tramo(t, TF, TF + 0.8));
         g.texto('ν₀ = γB₀ / 2π', X0 + 14, 56, { size: 13, weight: 700, color: C.texto });
-        const filas = [['¹H', '1,41 T', '60 MHz'], ['¹H', '9,40 T', '400 MHz'], ['¹H', '14,1 T', '600 MHz'], ['¹³C', '9,40 T', '100,6 MHz'], ['²H (lock)', '9,40 T', '61,4 MHz']];
-        filas.forEach(([n, b, f], i) => {
-          const y = 98 + i * 40, sel = b === '9,40 T';
+        // frecuencias en el campo de este equipo (resaltadas) y ¹H en otros dos campos habituales, para comparar
+        const fB = (b) => `${b.toFixed(b < 10 ? 2 : 1).replace('.', ',')} T`;
+        const fMHz = (v) => `${num(v, v < 100 ? 1 : 0)} MHz`;
+        const otros = [1.41, 9.4, 14.1].filter((b) => Math.abs(b - B) > 0.05).slice(-2);
+        const filas = [['¹H', B, 42.577], ['¹³C', B, 10.708], ['²H', B, 6.536], ...otros.map((b) => ['¹H', b, 42.577])]
+          .map(([n, b, g0]) => [n, fB(b), fMHz(g0 * b), Math.abs(b - B) < 0.05]);
+        filas.forEach(([n, b, f, sel], i) => {
+          const y = 98 + i * 40;
           g.rect(X0 + 12, y - 15, W - 24, 30, { fill: sel ? C.campo : C.vacio, r: 5, alpha: k });
           g.texto(n, X0 + 24, y, { size: 12, weight: 700, color: C.texto, alpha: k });
           g.texto(b, X0 + 120, y, { size: 12, color: C.texto2, alpha: k });

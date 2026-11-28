@@ -5,6 +5,7 @@ export const MARCAS = {
   Agilent: { pais: 'Estados Unidos', desc: 'Fabricante de referencia en cromatografía de gases y de líquidos, GC/MS e ICP-MS. Sus cromatógrafos 7890 y sus HPLC Infinity están entre los más extendidos en laboratorios de control.' },
   Shimadzu: { pais: 'Japón', desc: 'Amplia gama de espectrofotómetros UV-Vis y FTIR, LC-MS y GC-MS. Destaca por la velocidad de sus triple cuadrupolos y por su material didáctico sobre fundamentos.' },
   'Modelo didáctico': { pais: 'Referencias: Thermo Scientific DFS · JEOL', desc: 'Instrumento genérico de sector magnético. Ninguno de los tres fabricantes del catálogo comercializa hoy sectores magnéticos; los fabrican principalmente Thermo Fisher Scientific y JEOL.' },
+  Magritek: { pais: 'Nueva Zelanda / Alemania', desc: 'Fabricante de espectrómetros de RMN de sobremesa con imanes permanentes (Spinsolve), pensados para el laboratorio de síntesis, la docencia y el seguimiento de reacciones.' },
   Bruker: { pais: 'Alemania / Estados Unidos', desc: 'Líder en resonancia magnética nuclear y especialista en MALDI-TOF, movilidad iónica (timsTOF) y FT-ICR. Su MALDI Biotyper es el estándar en identificación microbiana.' },
 };
 
@@ -188,6 +189,22 @@ export const EQUIPOS = [
     entrada: 'Tubo de 5 mm con disolvente deuterado; cambiador SampleCase de 24 posiciones (opcional)', fuente: 'Transceptores por canal y amplificadores lineales de RF (pulsos de radiofrecuencia)', analizador: 'Imán superconductor Ascend 400 (9,4 T, NbTi a 4,2 K, bore 54 mm) + sonda de 5 mm',
     detector: 'Bobina de la sonda, preamplificador HPPR/2 y receptor digital (detección en cuadratura)', vacio: 'Helio y nitrógeno líquidos; aire comprimido seco; zona libre de objetos ferromagnéticos (línea de 5 G)', rango: '¹H 400,1 MHz · ¹³C 100,6 MHz · ²H (lock) 61,4 MHz',
     resolucion: 'Líneas de menos de 1 Hz con buen shim', aplicaciones: 'Elucidación estructural, pureza y cuantificación (qNMR), seguimiento de reacciones',
+    esquema: ['Consola', 'Sonda', 'ImánSC', 'FID'],
+  },
+  {
+    id: 'magritek-spinsolve80', area: 'espectroscopia', marca: 'Magritek', modelo: 'Spinsolve 80 Carbon', tipo: 'RMN', clase: 'RMN',
+    resumen: 'Espectrómetro de RMN de sobremesa de 80 MHz con imán permanente Halbach de 1,88 T, sin criógenos y con lock externo (no requiere disolvente deuterado); mide ¹H/¹⁹F y ¹³C, con desacoplamiento de ¹H y DEPT, en tubos estándar de 5 mm.',
+    entrada: 'Tubo de 5 mm; disolventes deuterados o no (lock externo); cambiador de muestras o celda de flujo opcionales', fuente: 'Electrónica de RF integrada: pulsos a 80 MHz (¹H), 75,3 MHz (¹⁹F) y 20,1 MHz (¹³C)', analizador: 'Imán permanente Halbach termostatizado de 1,88 T + sonda de dos canales con gradientes',
+    detector: 'Bobina de la sonda, preamplificador y receptor digital (detección en cuadratura)', vacio: 'Sin criógenos ni aire comprimido; menos de 40 W; ambiente de 14 a 28 °C', rango: '¹H 80 MHz · ¹⁹F 75,3 MHz · ¹³C 20,1 MHz',
+    resolucion: 'Ancho de línea < 0,35 Hz al 50 % · S/R > 200:1 (etilbenceno al 1 %, un barrido)', aplicaciones: 'Docencia, seguimiento de reacciones, control de calidad junto a la línea',
+    esquema: ['Consola', 'Sonda', 'ImánP', 'FID'],
+  },
+  {
+    id: 'bruker-avance600', area: 'espectroscopia', marca: 'Bruker', modelo: 'AVANCE NEO 600 · CryoProbe Prodigy', tipo: 'RMN', clase: 'RMN',
+    resumen: 'Espectrómetro de RMN de 600 MHz con imán superconductor Ascend de 14,1 T y criosonda CryoProbe Prodigy BBO enfriada con nitrógeno líquido: las bobinas y los preamplificadores fríos dan de 2 a 3 veces más señal/ruido en ¹³C, según Bruker.',
+    entrada: 'Tubo de 5 mm con disolvente deuterado; cambiador SampleCase de 24 posiciones', fuente: 'Consola AVANCE NEO: pulsos de radiofrecuencia', analizador: 'Imán superconductor Ascend 600 (14,1 T, bore 54 mm) + CryoProbe Prodigy BBO de 5 mm',
+    detector: 'Bobinas de RF y preamplificadores enfriados con nitrógeno líquido; receptor digital', vacio: 'Helio y nitrógeno líquidos para el imán; nitrógeno líquido para la criosonda (recipiente propio); aire comprimido seco', rango: '¹H 600,1 MHz · ¹³C 150,9 MHz · ²H (lock) 92,1 MHz',
+    resolucion: 'Señal/ruido de ¹³C × 2–3 frente a una sonda a temperatura ambiente', aplicaciones: 'Elucidación estructural, ¹³C con poca muestra, productos naturales, RMN 2D',
     esquema: ['Consola', 'Sonda', 'ImánSC', 'FID'],
   },
   // ——— Cromatografía ———
